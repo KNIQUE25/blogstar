@@ -19,7 +19,7 @@ const BlogCard = ({ blog }) => {
                 </p>
 
                 <Link
-                    to={blog.to}
+                    to="/description/4646466473bvc"
                     className="btn btn-outline-primary btn-sm mt-3"
                 >
                     Read More

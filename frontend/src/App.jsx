@@ -10,6 +10,8 @@ import Contact from "./pages/Contact/page"
 import DashboardProfile from "./components/Profile/DashboardProfile"
 import Favourites from "./components/Profile/Favourites"
 import LikedBlogs from "./components/Profile/LikedBlogs"
+import Description from "./pages/Description/Description"
+import Categories from "./pages/Categories/Categories"
 
 
 function App() {
@@ -20,14 +22,17 @@ function App() {
         <Route path="/" element={<MainLayout />}>
           <Route index element={<Home />} />
 
+          <Route path="/blogs" element={<BlogList />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/description/:id" element={<Description />}/>
+          <Route path="/categories/:id" element={<Categories />}/>
+
           <Route path="/profile" element={<Profile />}>
             <Route index element={<DashboardProfile />} />
             <Route path="/profile/favourites" element={<Favourites />} />
             <Route path="/profile/liked-blogs" element={<LikedBlogs />} />
           </Route>
 
-          <Route path="/blogs" element={<BlogList />} />
-          <Route path="/contact" element={<Contact />} />
         </Route>
         
         <Route element={<OtherLayout />}>
