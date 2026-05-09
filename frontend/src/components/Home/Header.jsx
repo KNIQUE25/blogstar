@@ -32,7 +32,7 @@ const Header = () => {
             <style>
                 {`
                     .hero-bg {
-                        min-height: 75vh;
+                        min-height: 50vh;
                         background-image: url("./Header.jpg");
                         background-size: cover;
                         background-position: center;

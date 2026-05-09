@@ -31,13 +31,13 @@ const Footer = () => {
                             </li>
 
                             <li>
-                                <Link className="footer-link" to="/">
+                                <Link className="footer-link" to="/blogs">
                                     All Blogs
                                 </Link>
                             </li>
 
                             <li>
-                                <Link className="footer-link" to="/">
+                                <Link className="footer-link" to="/contact">
                                     Contact
                                 </Link>
                             </li>
