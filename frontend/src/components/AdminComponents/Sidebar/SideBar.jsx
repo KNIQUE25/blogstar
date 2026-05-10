@@ -5,7 +5,6 @@ import {
   FaEdit,
   FaUserShield,
   FaSignOutAlt,
-  FaListOl,
 } from "react-icons/fa";
 
 const AdminSideBar = () => {
@@ -16,11 +15,6 @@ const AdminSideBar = () => {
       name: "Dashboard",
       to: "/admin-dashboard",
       icon: <FaTachometerAlt />,
-    },
-    {
-      name: "Blog List",
-      to: "/admin-dashboard/view-blogs",
-      icon: <FaListOl />,
     },
     {
       name: "Add Blog",

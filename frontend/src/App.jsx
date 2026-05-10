@@ -17,7 +17,9 @@ import AdminDashboard from "./pages/Admin/page"
 import Dashboard from "./components/AdminComponents/Dashboard/Dashboard"
 import AddBlog from "./components/AdminComponents/AddBlog/AddBlog"
 import EditBlog from "./components/AdminComponents/ManageBlogs/ManageBlogs"
-import AllBlogs from "./components/AdminComponents/AllBlogs/AllBlogs"
+import UpdateBlog from "./components/AdminComponents/ManageBlogs/Update/UpdateBlog"
+import ManageAccount from "./components/Profile/ManageAccount"
+import Help from "./components/Profile/Help"
 
 
 function App() {
@@ -37,6 +39,8 @@ function App() {
             <Route index element={<DashboardProfile />} />
             <Route path="/profile/favourites" element={<Favourites />} />
             <Route path="/profile/liked-blogs" element={<LikedBlogs />} />
+            <Route path="manage-account" element={<ManageAccount />} />
+            <Route path="help-section" element={<Help />} />
           </Route>
 
         </Route>
@@ -48,9 +52,10 @@ function App() {
 
           <Route path="/admin-dashboard" element={<AdminDashboard />}>
             <Route index element={<Dashboard />} />
-            <Route path="view-blogs" element={<AllBlogs />}/>
             <Route path="add-blog" element={<AddBlog />}/>
             <Route path="manage-blog" element={<EditBlog />} />
+            <Route path="update-blog/:id" element={<UpdateBlog />}
+            />
           </Route>
         </Route>
       </Routes>

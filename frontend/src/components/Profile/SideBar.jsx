@@ -1,4 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
+import { FaUserGear } from "react-icons/fa6";
+import { FiHelpCircle } from "react-icons/fi";
+
+
 import {
   FaHome,
   FaHeart,
@@ -25,6 +29,16 @@ const SideBar = () => {
       name: "Liked Blogs",
       to: "/profile/liked-blogs",
       icon: <FaThumbsUp />,
+    },
+    {
+      name: "Manage Account",
+      to: "/profile/manage-account",
+      icon: <FaUserGear />,
+    },
+    {
+      name: "Help",
+      to: "/profile/help-section",
+      icon: <FiHelpCircle />,
     },
   ];
 
