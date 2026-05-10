@@ -12,6 +12,12 @@ import Favourites from "./components/Profile/Favourites"
 import LikedBlogs from "./components/Profile/LikedBlogs"
 import Description from "./pages/Description/Description"
 import Categories from "./pages/Categories/Categories"
+import AdminLogin from "./pages/AdminLogin/AdminLogin"
+import AdminDashboard from "./pages/Admin/page"
+import Dashboard from "./components/AdminComponents/Dashboard/Dashboard"
+import AddBlog from "./components/AdminComponents/AddBlog/AddBlog"
+import EditBlog from "./components/AdminComponents/ManageBlogs/ManageBlogs"
+import AllBlogs from "./components/AdminComponents/AllBlogs/AllBlogs"
 
 
 function App() {
@@ -38,6 +44,14 @@ function App() {
         <Route element={<OtherLayout />}>
           <Route path="/login" element={<Login />} />
           <Route path="/sign-up" element={<SignUp />} />
+          <Route path="/adminLogin" element={<AdminLogin  />} />
+
+          <Route path="/admin-dashboard" element={<AdminDashboard />}>
+            <Route index element={<Dashboard />} />
+            <Route path="view-blogs" element={<AllBlogs />}/>
+            <Route path="add-blog" element={<AddBlog />}/>
+            <Route path="manage-blog" element={<EditBlog />} />
+          </Route>
         </Route>
       </Routes>
     </div>
