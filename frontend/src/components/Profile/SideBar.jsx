@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FaUserGear } from "react-icons/fa6";
 import { FiHelpCircle } from "react-icons/fi";
 
@@ -10,9 +10,15 @@ import {
   FaUserCircle,
   FaSignOutAlt,
 } from "react-icons/fa";
+import { useDispatch, useSelector } from "react-redux";
+import axios from "axios";
+import { authActions } from "../../store/auth";
+import { toast } from "react-toastify";
 
 const SideBar = () => {
   const location = useLocation();
+
+  const history = useNavigate();
 
   const SideBarLinks = [
     {
@@ -41,6 +47,40 @@ const SideBar = () => {
       icon: <FiHelpCircle />,
     },
   ];
+  const dispatch = useDispatch();
+  const backendLink = useSelector((state)=>state.prod.link);
+  //console.log(backendLink)
+  const handleLogout = async()=>{
+    try
+    {
+      const res = await axios.post(`${backendLink}/api/auth/logout`,
+        {},
+        {
+          withCredentials: true
+        }
+      );
+
+      dispatch(authActions.logout());
+
+      if(res.data.message)
+        {
+            toast.success(res.data.message)
+        }
+
+      history("/");
+    }
+    catch(error)
+    {
+    if (error.response && error.response.data) {
+          if (error.response.data.success === false) {
+              toast.error(error.response.data.message);
+          }
+          
+      } else {
+          toast.error("Server is unreachable. Please try again later!");
+      }
+    }
+  }
 
   return (
     <div
@@ -50,7 +90,7 @@ const SideBar = () => {
         minHeight: "100vh",
       }}
     >
-      <div className="text-center mb-5">
+      {/* <div className="text-center mb-5">
         <FaUserCircle
           size={70}
           className="text-primary mb-3"
@@ -63,7 +103,7 @@ const SideBar = () => {
         <p className="text-muted small">
           Blogger & Developer
         </p>
-      </div>
+      </div> */}
       <ul className="nav nav-pills flex-column gap-2">
 
         {SideBarLinks.map((item, i) => {
@@ -104,6 +144,7 @@ const SideBar = () => {
         </div>
       </div>
       <button
+      onClick={handleLogout}
         className="btn btn-outline-danger d-flex align-items-center justify-content-center gap-2 py-2 fw-semibold"
       >
         <FaSignOutAlt />

@@ -182,3 +182,75 @@
     border-right-color: var(--border);
   }
 }
+/* Responsive Utilities */
+/* @media (max-width: 576px) {
+  .fs-1 {
+    font-size: 1.75rem !important;
+  }
+  
+  .fs-4 {
+    font-size: 1.25rem !important;
+  }
+  
+  .btn {
+    padding: 0.5rem 1rem;
+  }
+  
+  .card-body {
+    padding: 1rem !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .fs-md-3 {
+    font-size: 1.75rem !important;
+  }
+  
+  .fs-md-4 {
+    font-size: 1.5rem !important;
+  }
+}
+
+/* Transitions */
+/* .transition {
+  transition: all 0.3s ease;
+}
+
+.hover-shadow:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 1rem 3rem rgba(0,0,0,.175) !important;
+  transition: all 0.3s ease;
+} */
+
+/* Mobile Optimizations */
+/* @media (max-width: 768px) {
+  input, 
+  button, 
+  .btn,
+  .nav-link {
+    min-height: 44px;
+  }
+  
+  input, 
+  textarea {
+    font-size: 16px !important;
+  }
+} */
+
+/* Scrollbar Styling */
+/* ::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+} */ 

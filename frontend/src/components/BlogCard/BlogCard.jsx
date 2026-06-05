@@ -1,30 +1,39 @@
 import { Link } from "react-router-dom";
 
 const BlogCard = ({ blog }) => {
+    const formatCategoryName = (name) => {
+        if (!name) return "";
+        return name.charAt(0).toUpperCase() + name.slice(1);
+    };
+
     return (
         <div className="card blog-card border-0 shadow-sm h-100">
-
             <div className="card-body d-flex flex-column">
-
-                <small className="text-secondary mb-2">
-                    {blog.date}
-                </small>
+                <div className="d-flex justify-content-between align-items-start mb-2">
+                    <small className="text-secondary">
+                        {blog.date || new Date(blog.createdAt).toLocaleDateString()}
+                    </small>
+                    {blog.category && (
+                        <span className="badge bg-primary bg-opacity-10 text-primary rounded-pill px-2 py-1">
+                            {formatCategoryName(blog.category.categoryName)}
+                        </span>
+                    )}
+                </div>
 
                 <h4 className="fw-bold mb-3">
-                    {blog.title}
+                    {blog.title || blog.blogTitle}
                 </h4>
 
                 <p className="text-muted flex-grow-1">
-                    {blog.excerpt}
+                    {blog.excerpt || blog.blogDescription?.substring(0, 100)}
                 </p>
 
                 <Link
-                    to="/description/4646466473bvc"
-                    className="btn btn-outline-primary btn-sm mt-3"
+                    to={`/description/${blog._id || blog.id}`}
+                    className="btn btn-outline-primary btn-sm mt-3 align-self-start"
                 >
                     Read More
                 </Link>
-
             </div>
             <style>
                 {`
@@ -41,9 +50,8 @@ const BlogCard = ({ blog }) => {
                     }
                 `}
             </style>
-
         </div>
     );
-}
+};
 
 export default BlogCard;

@@ -1,7 +1,17 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { useDispatch, useSelector } from "react-redux";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { authActions } from "../../store/auth.js";
 
 const Login = () => {
+
+    const dispatch = useDispatch();
+
+    const history = useNavigate();
+    const backendLink = useSelector((state)=>state.prod.link);
     const [Inputs, setInputs] =useState({
             userName: "",
             userEmail: "",
@@ -11,6 +21,39 @@ const Login = () => {
         const change = (e)=>{
             const {name,value} = e.target;
             setInputs({...Inputs, [name]: value});
+        }
+        const handleSubmit = async(e)=>{
+            e.preventDefault();
+            try
+            {
+                const res = await axios.post(`${backendLink}/api/auth/login`,
+                    Inputs, {
+                        withCredentials: true,
+                    }
+                );
+
+                dispatch(authActions.login());
+
+                history("/profile");
+
+                //console.log(res)
+                if(res.data.success)
+                {
+                    toast.success(res.data.message)
+                }
+            }
+            catch(error)
+            {
+            //console.error(error);
+            if (error.response && error.response.data) {
+                if (error.response.data.success === false) {
+                    toast.error(error.response.data.message);
+                }
+                
+            } else {
+                toast.error("Server is unreachable. Please try again later!");
+            }
+        }
         }
     return (
         <div className="container py-5">
@@ -26,30 +69,30 @@ const Login = () => {
                                    Login to Continue!
                                 </p>
                             </div>
-                            <form>
-                                <div class="form-floating mb-3">
+                            <form onSubmit={handleSubmit}>
+                                <div className="form-floating mb-3">
                                     <input 
                                         type="email" 
                                         value={Inputs.userEmail}
                                         name="userEmail"
-                                        class="form-control" 
+                                        className="form-control" 
                                         id="floatingInput" 
                                         placeholder="Enter Your Email" 
                                         onChange={change}
                                         />
-                                    <label for="floatingInput">Enter Your Email</label>
+                                    <label htmlFor="floatingInput">Enter Your Email</label>
                                 </div>
-                                <div class="form-floating mb-3">
+                                <div className="form-floating mb-3">
                                     <input 
                                         type="password" 
                                         value={Inputs.userPassword}
                                         name="userPassword"
-                                        class="form-control" 
+                                        className="form-control" 
                                         id="floatingInput" 
                                         placeholder="Enter Your Password" 
                                         onChange={change}
                                         />
-                                    <label for="floatingInput">Enter Password</label>
+                                    <label htmlFor="floatingInput">Enter Password</label>
                                 </div>
                                 <button
                                     type="submit"

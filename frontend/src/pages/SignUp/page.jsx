@@ -1,17 +1,48 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import axios from "axios"
+import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
 
 const SignUp = () => {
-    const [Inputs, setInputs] =useState({
+    const backendLink = useSelector((state) => state.prod.link);
+
+    const [Inputs, setInputs] = useState({
         userName: "",
         userEmail: "",
         userPassword: "",
     });
 
-    const change = (e)=>{
-        const {name,value} = e.target;
-        setInputs({...Inputs, [name]: value});
+    const change = (e) => {
+        const { name, value } = e.target;
+        setInputs({ ...Inputs, [name]: value });
     }
+    
+ const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    // Debug: Check what data is being sent
+    console.log("Sending data:", Inputs);
+    
+    try {
+        const res = await axios.post(`${backendLink}/api/auth/sign-up`, Inputs, { withCredentials: true });
+        console.log("Response:", res.data);
+        
+        if (res.data.success || res.status === 200) {
+            toast.success(res.data.message || "Sign up successful!");
+        }
+    } catch (error) {
+        // Debug: See exact error from backend
+        console.log("Error response:", error.response);
+        console.log("Error data:", error.response?.data);
+        
+        if (error.response) {
+            toast.error(error.response.data.message || "Sign up failed");
+        }
+    }
+}
+
     return (
         <div className="container py-5">
             <div className="row justify-content-center align-items-center min-vh-100">
@@ -26,42 +57,42 @@ const SignUp = () => {
                                     Join us today and start your journey
                                 </p>
                             </div>
-                            <form>
-                                <div class="form-floating mb-3">
-                                    <input 
-                                        type="text" 
+                            <form onSubmit={handleSubmit}>
+                                <div className="form-floating mb-3">
+                                    <input
+                                        type="text"
                                         value={Inputs.userName}
                                         name="userName"
-                                        class="form-control" 
-                                        id="floatingInput" 
-                                        placeholder="Enter Your Name" 
+                                        className="form-control"
+                                        id="floatingInput"
+                                        placeholder="Enter Your Name"
                                         onChange={change}
-                                        />
-                                    <label for="floatingInput">Register Your Name</label>
+                                    />
+                                    <label htmlFor="floatingInput">Register Your Name</label>
                                 </div>
-                                <div class="form-floating mb-3">
-                                    <input 
-                                        type="email" 
+                                <div className="form-floating mb-3">
+                                    <input
+                                        type="email"
                                         value={Inputs.userEmail}
                                         name="userEmail"
-                                        class="form-control" 
-                                        id="floatingInput" 
-                                        placeholder="Enter Your Email" 
+                                        className="form-control"
+                                        id="floatingInput"
+                                        placeholder="Enter Your Email"
                                         onChange={change}
-                                        />
-                                    <label for="floatingInput">Register Your Email</label>
+                                    />
+                                    <label htmlFor="floatingInput">Register Your Email</label>
                                 </div>
-                                <div class="form-floating mb-3">
-                                    <input 
-                                        type="password" 
+                                <div className="form-floating mb-3">
+                                    <input
+                                        type="password"
                                         value={Inputs.userPassword}
                                         name="userPassword"
-                                        class="form-control" 
-                                        id="floatingInput" 
-                                        placeholder="Enter Your Password" 
+                                        className="form-control"
+                                        id="floatingInput"
+                                        placeholder="Enter Your Password"
                                         onChange={change}
-                                        />
-                                    <label for="floatingInput">Register Password</label>
+                                    />
+                                    <label htmlFor="floatingInput">Register Password</label>
                                 </div>
                                 <button
                                     type="submit"
